@@ -3,7 +3,7 @@ let S=JSON.parse(localStorage.hp||'{"known":{},"miss":{},"passed":[]}');
 const save=()=>localStorage.hp=JSON.stringify(S);
 const ALL=UNITS.flatMap((u,i)=>u.w.map(w=>({h:w[0],p:w[1],m:w[2],c:w[3],hint:w[4],ex:w[5],u:i})));
 const byH=h=>ALL.find(w=>w.h===h);
-const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.75;const v=speechSynthesis.getVoices().find(v=>/zh[-_]CN/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^zh/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=t.length<=2?.5:.7;const v=speechSynthesis.getVoices().find(v=>/zh[-_]CN/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^zh/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const spk=t=>`<button class="spk" aria-label="Play pronunciation" data-say="${t}">🔊</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();e.preventDefault();say(b.dataset.say)}},true);
 const unlocked=i=>i===0||S.passed.includes(i-1);
