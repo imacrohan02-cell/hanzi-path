@@ -52,3 +52,54 @@ const UNITS=[
   ['看','kàn','look',['shou'],'Hand over the eye: looking.','看书 kàn shū – read a book'],
   ['问','wèn','ask',['men','kou'],'A mouth at the door: asking.','问题 wèntí – question']]}
 ];
+Object.assign(RAD,{
+ shi4:['讠/言','yán','speech'],zou:['走','zǒu','walk'],che:['车','chē','vehicle'],jin:['金/钅','jīn','metal/gold'],
+ yu:['雨','yǔ','rain'],mian:['宀','mián','roof'],gong:['工','gōng','work'],shang:['上','shàng','up'],zhong:['中','zhōng','middle'],
+ bei:['贝','bèi','shell/money'],xiao:['小','xiǎo','small'],chuo:['辶','chuò','walking road'],mu4:['目','mù','eye'],er:['耳','ěr','ear'],
+ cao:['艹','cǎo','grass'],niu:['牛','niú','cow'],zu:['足/⻊','zú','foot'],jian:['见','jiàn','see']});
+UNITS.push(
+ {t:'Numbers & Time',intro:'Count to ten, then use numbers with 年 year, 月 month and 日 day to talk about time.',w:[
+  ['四','sì','four',[],'A box with legs inside.','四个 sì ge – four (things)'],
+  ['五','wǔ','five',['yi'],'Lines crossed between heaven and earth.','五月 wǔyuè – May'],
+  ['六','liù','six',[],'A little roof with two legs.','六点 liù diǎn – six o\'clock'],
+  ['七','qī','seven',[],'A cut stroke.','七天 qī tiān – a week'],
+  ['八','bā','eight',[],'Two strokes splitting apart.','八月 bāyuè – August'],
+  ['九','jiǔ','nine',[],'A bent arm reaching far.','九点 jiǔ diǎn – nine o\'clock'],
+  ['年','nián','year',[],'A person carrying the harvest.','今年 jīnnián – this year'],
+  ['时','shí','time, hour',['ri'],'Sun radical: time passes with the sun.','时间 shíjiān – time']]},
+ {t:'Places & Directions',intro:'上 up, 下 down, 中 middle – the simplest pictures of position. Then rooms, homes and countries.',w:[
+  ['上','shàng','up, on',['shang'],'A mark above the line.','上面 shàngmiàn – on top'],
+  ['下','xià','down, under',['yi'],'A mark below the line.','下雨 xià yǔ – it rains'],
+  ['中','zhōng','middle',['zhong','kou'],'An arrow through the center.','中国 Zhōngguó – China'],
+  ['小','xiǎo','small',['xiao'],'Three tiny grains.','小狗 xiǎo gǒu – puppy'],
+  ['家','jiā','home, family',['mian'],'A pig under a roof = home.','回家 huí jiā – go home'],
+  ['国','guó','country',['kou'],'Jade inside a border.','美国 Měiguó – USA'],
+  ['门','mén','door',['men'],'Two swinging doors.','开门 kāi mén – open the door'],
+  ['里','lǐ','inside',['tian','tu'],'Field + earth = village, inside.','家里 jiā lǐ – at home']]},
+ {t:'The Body & Senses',intro:'Eye, ear, hand, foot – these radicals tell you a character is about the body or senses.',w:[
+  ['目','mù','eye',['mu4'],'An eye turned on its side.','目光 mùguāng – gaze'],
+  ['耳','ěr','ear',['er'],'An ear with its folds.','耳朵 ěrduo – ear'],
+  ['手','shǒu','hand',['shou'],'Fingers spread out.','手机 shǒujī – mobile phone'],
+  ['足','zú','foot',['zu','kou'],'Knee above a foot.','足球 zúqiú – football'],
+  ['见','jiàn','see',['jian'],'An eye on legs: seeing.','再见 zàijiàn – goodbye'],
+  ['听','tīng','listen',['kou'],'Mouth radical: sound.','听音乐 tīng yīnyuè – listen to music'],
+  ['跑','pǎo','run',['zu'],'Foot radical: running.','跑步 pǎobù – jogging'],
+  ['走','zǒu','walk, leave',['zou','tu'],'A person striding.','我走了 wǒ zǒu le – I\'m leaving']]},
+ {t:'Weather & Nature 2',intro:'Rain, grass, gold – more building blocks of the natural world.',w:[
+  ['雨','yǔ','rain',['yu'],'Drops falling from a cloud.','下雨 xià yǔ – it rains'],
+  ['雪','xuě','snow',['yu'],'Rain radical on top: weather.','下雪 xià xuě – it snows'],
+  ['电','diàn','electricity',['tian'],'Lightning through a field.','电脑 diànnǎo – computer'],
+  ['花','huā','flower',['cao','ren'],'Grass radical 艹 on top.','花园 huāyuán – garden'],
+  ['草','cǎo','grass',['cao','ri'],'Grass over the sun.','草地 cǎodì – lawn'],
+  ['牛','niú','cow',['niu'],'A cow\'s head with horns.','牛奶 niúnǎi – milk'],
+  ['金','jīn','gold, metal',['jin'],'Nuggets buried under a roof.','金子 jīnzi – gold'],
+  ['土','tǔ','earth, soil',['tu'],'A sprout coming out of the ground.','土地 tǔdì – land']]},
+ {t:'Travel & Money',intro:'Final dungeon! Vehicles, roads and money (贝 shell was the first money in China).',w:[
+  ['车','chē','car, vehicle',['che'],'A cart seen from above.','汽车 qìchē – car'],
+  ['路','lù','road',['zu'],'Foot radical: where you walk.','马路 mǎlù – street'],
+  ['道','dào','way, path',['chuo'],'Walking radical 辶.','知道 zhīdào – to know'],
+  ['远','yuǎn','far',['chuo'],'Walking radical: distance.','很远 hěn yuǎn – very far'],
+  ['钱','qián','money',['jin'],'Metal radical: coins.','多少钱? duōshao qián – how much?'],
+  ['买','mǎi','buy',['bei'],'Old form had 贝 money.','买东西 mǎi dōngxi – go shopping'],
+  ['卖','mài','sell',['bei','shi'],'Buy with 十 on top = sell.','卖完了 mài wán le – sold out'],
+  ['工','gōng','work',['gong'],'A builder\'s tool.','工作 gōngzuò – job']]});

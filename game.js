@@ -9,7 +9,7 @@ const GEAR=[
  ['blade','Emperor\'s Blade','weapon','⚔️',5,1,500,8],['phoenix','Phoenix Armor','armor','🔥',1,6,700,10]];
 const G=id=>GEAR.find(g=>g[0]===id);
 if(!S.gear.length){S.gear=['stick','cloth'];S.eq={weapon:'stick',armor:'cloth'}}
-const MON=[['👺','Tone Goblin'],['🐗','Mountain Boar'],['🐉','River Dragon'],['👹','Talking Demon'],['🦊','Nine-Tailed Fox']];
+const MON=[['👺','Tone Goblin'],['🐗','Mountain Boar'],['🐉','River Dragon'],['👹','Talking Demon'],['🦊','Nine-Tailed Fox'],['⏳','Time Serpent'],['🧌','Gate Troll'],['🦂','Blind Scorpion'],['🌩️','Storm Spirit'],['🐲','Golden Emperor Dragon']];
 const lvl=()=>Math.floor(Math.sqrt(S.xp/30))+1, nextXp=()=>30*lvl()**2;
 const stat=k=>Object.values(S.eq).reduce((a,id)=>a+G(id)[k==='atk'?4:5],0);
 const maxHp=()=>3+stat('hp'), dmg=()=>1+stat('atk');
