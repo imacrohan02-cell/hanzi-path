@@ -13,11 +13,13 @@ const MON=[['👺','Tone Goblin'],['🐗','Mountain Boar'],['🐉','River Dragon
 const lvl=()=>Math.floor(Math.sqrt(S.xp/30))+1, nextXp=()=>30*lvl()**2;
 const stat=k=>Object.values(S.eq).reduce((a,id)=>a+G(id)[k==='atk'?4:5],0);
 const maxHp=()=>3+stat('hp'), dmg=()=>1+stat('atk');
+const SPEEDS=[[.7,'🐢 Slow'],[1,'🔊 Normal'],[1.35,'🐇 Fast']];
+function cycleSpeed(){const i=SPEEDS.findIndex(s=>s[0]===(S.speed||1));S.speed=SPEEDS[(i+1)%3][0];save();hud();say('你好')}
 function hud(){let h=document.getElementById('hud');if(!h){h=document.createElement('div');h.id='hud';document.querySelector('header').after(h)}
- h.innerHTML=`<div style="max-width:760px;margin:auto;padding:8px 16px;display:flex;gap:14px;align-items:center;background:#2a2420;color:#fff;border-radius:0 0 12px 12px;font-size:.95rem">
+ h.innerHTML=`<div style="max-width:760px;margin:auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#2a2420;color:#fff;border-radius:0 0 12px 12px;font-size:.95rem">
  <span style="font-size:1.6rem">${Object.values(S.eq).map(i=>G(i)[3]).join('')}</span><b>Lv ${lvl()}</b>
  <span style="flex:1"><div class="bar" style="background:#555"><i style="width:${(S.xp-30*(lvl()-1)**2)/(nextXp()-30*(lvl()-1)**2)*100}%;background:#e8b923"></i></div></span>
- <span>🪙 ${S.gold}</span><span>⚔️${dmg()} ❤️${maxHp()}</span></div>`}
+ <button id="spd" onclick="cycleSpeed()" aria-label="Voice speed" style="background:#fff2;color:#fff;border:1px solid #fff6;border-radius:16px;padding:6px 10px;min-height:36px">${SPEEDS.find(s=>s[0]===(S.speed||1))[1]}</button><span>🪙 ${S.gold}</span><span>⚔️${dmg()} ❤️${maxHp()}</span></div>`}
 function reward(g,x){const L=lvl();S.gold+=g;S.xp+=x;save();hud();return lvl()>L}
 const _home=home;home=function(){_home();hud();$.insertAdjacentHTML('afterbegin',`<p class="mute">Each step is a dungeon – defeat its monster to unlock the next. Words you study earn 🪙.</p>`)}
 const _word=word;word=function(h){if(!S.known[h])reward(5,5);_word(h);hud()}
