@@ -38,7 +38,7 @@ quiz=function(i){const pool=i==null?ALL.filter(w=>S.miss[w.h]):UNITS[i].w.map(w=
 ask=function(){if(Q.mh<=0||Q.hp<=0||Q.n>=Q.list.length)return done();
  const w=Q.list[Q.n],t=Math.floor(Math.random()*3);
  const pick=f=>{const o=[w];const others=ALL.filter(x=>x!==w&&f(x)!==f(w)).sort(()=>Math.random()-.5);while(o.length<4&&others.length)o.push(others.pop());return o.sort(()=>Math.random()-.5)};
- const [qq,f]=[[`What does <b style="font-size:2.6rem">${w.h}</b> mean?`,x=>x.m],[`Pinyin of <b style="font-size:2.6rem">${w.h}</b>?`,x=>x.p],[`Which character means "<b>${w.m}</b>"?`,x=>x.h]][t];
+ const [qq,f]=[[`What does <b style="font-size:2.6rem">${w.h}</b> ${spk(w.h)} mean?`,x=>x.m],[`Pinyin of <b style="font-size:2.6rem">${w.h}</b> ${spk(w.h)}?`,x=>x.p],[`Which character means "<b>${w.m}</b>"?`,x=>x.h]][t];
  $.innerHTML=`<div class="card" style="background:#2a2420;color:#fff;text-align:center">
  <div style="display:flex;justify-content:space-around;align-items:center">
   <div><div id="hero" style="font-size:3rem;transition:.2s">🧙${G(S.eq.weapon)[3]}</div>${'❤️'.repeat(Q.hp)}${'🖤'.repeat(Math.max(0,maxHp()-Q.hp))}</div>
